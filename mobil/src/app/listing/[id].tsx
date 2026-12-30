@@ -62,7 +62,7 @@ export default function ListingDetailScreen() {
       supabase
         .from('listings')
         .select(
-          'id,title,description,city,address_hint,price_daily,price_weekly,price_monthly,deposit,rental_terms,categories(name),profiles(full_name,is_verified),listing_images(url,sort_order)'
+          'id,title,description,city,address_hint,price_daily,price_weekly,price_monthly,deposit,rental_terms,categories(name),profiles!listings_owner_id_fkey(full_name,is_verified),listing_images(url,sort_order)'
         )
         .eq('id', id)
         .maybeSingle(),
